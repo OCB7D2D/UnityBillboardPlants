@@ -1,0 +1,19 @@
+{
+    "name": "ch.ocbnet.billboardplants",
+    "version": "1.0.0",
+    "displayName": "OCB Unity Billboard Plants",
+    "description": "Create the textures of 7D2D grass and plants from a single image.",
+    "unity": "2022.3",
+    "author": { "name": "OCB7D2D" },
+    "dependencies": {
+        "com.unity.modules.imageconversion": "1.0.0",
+        "com.unity.modules.imgui": "1.0.0"
+    },
+    "samples": [
+        {
+            "displayName": "OCB plants",
+            "description": "Images and settings of the OCB flowers, bushes and crops.",
+            "path": "Samples~/OcbPlants"
+        }
+    ]
+}

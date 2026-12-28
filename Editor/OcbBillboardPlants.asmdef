@@ -1,0 +1,7 @@
+{
+    "name": "OcbBillboardPlants",
+    "rootNamespace": "OcbBillboardPlants",
+    "includePlatforms": [
+        "Editor"
+    ]
+}
