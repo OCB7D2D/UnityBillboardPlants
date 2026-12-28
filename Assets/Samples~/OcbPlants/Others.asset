@@ -1,0 +1,288 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bc9b056b70948e4592523968ec15d53, type: 3}
+  m_Name: Others
+  m_EditorClassIdentifier: 
+  OutputFolder: Others
+  AutoCreate: 1
+  BundlePath: '#@modfolder:Resources/Others.unity3d'
+  Plants:
+  - Name: desert-bush-01
+    Id: ocb_desert_bush_01
+    Input: {fileID: 2800000, guid: 64f725d715c564849899f7fbd0567990, type: 3}
+    Settings:
+      Red: 0.65
+      Green: 0.69
+      Blue: 0.77
+      Gamma: 1
+      Highlights: 1.05
+      FoliageBrightness: 1
+      EdgeBlur: 3
+      Smoothing: 2
+      Specular:
+        Min: 0.02
+        Max: 0.32
+        Contrast: 1.5
+      Occlusion: 0.7
+      Translucency:
+        Min: 0.03
+        Max: 0.4
+        Contrast: 1.25
+      NormalStrength: 2.19
+      NormalRoundness: 1
+      Shape: 1
+    Emission:
+      Mode: 0
+      Painted: {fileID: 0}
+      GlowColor: {r: 0.2, g: 0.4, b: 1, a: 1}
+      HueRange: 0.08
+      MinSaturation: 0.35
+      MinBrightness: 0.3
+      Intensity: 1
+    ColorMask:
+      Mode: 0
+      Painted: {fileID: 0}
+      MinSaturation: 0.25
+    Flutter:
+      Mode: 0
+      Painted: {fileID: 0}
+      Strength: 1
+      Height: 1
+      LeafWidth: 0.02
+    Translucency:
+      Mode: 0
+      Painted: {fileID: 0}
+  - Name: desert-grass-01
+    Id: ocb_desert_grass_01
+    Input: {fileID: 2800000, guid: 71754338c439a1242a921f5ca76a3c45, type: 3}
+    Settings:
+      Red: 0.96
+      Green: 0.89
+      Blue: 0.75
+      Gamma: 1.45
+      Highlights: 0.6
+      FoliageBrightness: 0.7
+      EdgeBlur: 3
+      Smoothing: 2
+      Specular:
+        Min: 0.02
+        Max: 0.32
+        Contrast: 1.5
+      Occlusion: 0.7
+      Translucency:
+        Min: 0.03
+        Max: 0.52
+        Contrast: 1.2
+      NormalStrength: 3.06
+      NormalRoundness: 1
+      Shape: 1
+    Emission:
+      Mode: 0
+      Painted: {fileID: 0}
+      GlowColor: {r: 0.2, g: 0.4, b: 1, a: 1}
+      HueRange: 0.08
+      MinSaturation: 0.35
+      MinBrightness: 0.3
+      Intensity: 1
+    ColorMask:
+      Mode: 0
+      Painted: {fileID: 0}
+      MinSaturation: 0.25
+    Flutter:
+      Mode: 0
+      Painted: {fileID: 0}
+      Strength: 1
+      Height: 1
+      LeafWidth: 0.02
+    Translucency:
+      Mode: 0
+      Painted: {fileID: 0}
+  - Name: desert-grass-02
+    Id: ocb_desert_grass_02
+    Input: {fileID: 2800000, guid: 02f0399c8a4fed74ba559e13b005b3f0, type: 3}
+    Settings:
+      Red: 0.59
+      Green: 0.45
+      Blue: 0.56
+      Gamma: 0.9
+      Highlights: 1
+      FoliageBrightness: 1.05
+      EdgeBlur: 4
+      Smoothing: 2
+      Specular:
+        Min: 0.02
+        Max: 0.32
+        Contrast: 1.5
+      Occlusion: 0.7
+      Translucency:
+        Min: 0.03
+        Max: 0.52
+        Contrast: 1.2
+      NormalStrength: 3.5
+      NormalRoundness: 1
+      Shape: 1
+    Emission:
+      Mode: 0
+      Painted: {fileID: 0}
+      GlowColor: {r: 0.2, g: 0.4, b: 1, a: 1}
+      HueRange: 0.08
+      MinSaturation: 0.35
+      MinBrightness: 0.3
+      Intensity: 1
+    ColorMask:
+      Mode: 0
+      Painted: {fileID: 0}
+      MinSaturation: 0.25
+    Flutter:
+      Mode: 0
+      Painted: {fileID: 0}
+      Strength: 1
+      Height: 1
+      LeafWidth: 0.02
+    Translucency:
+      Mode: 0
+      Painted: {fileID: 0}
+  - Name: forrest-bush-01
+    Id: ocb_forrest_bush_01
+    Input: {fileID: 2800000, guid: 1e452d249036cb647ae9eadc68af7d46, type: 3}
+    Settings:
+      Red: 0.81
+      Green: 0.79
+      Blue: 0.81
+      Gamma: 1
+      Highlights: 0.95
+      FoliageBrightness: 1
+      EdgeBlur: 3
+      Smoothing: 2
+      Specular:
+        Min: 0.02
+        Max: 0.28
+        Contrast: 1.5
+      Occlusion: 0.6
+      Translucency:
+        Min: 0.02
+        Max: 0.36
+        Contrast: 1.25
+      NormalStrength: 2.5
+      NormalRoundness: 1
+      Shape: 1
+    Emission:
+      Mode: 0
+      Painted: {fileID: 0}
+      GlowColor: {r: 0.2, g: 0.4, b: 1, a: 1}
+      HueRange: 0.08
+      MinSaturation: 0.35
+      MinBrightness: 0.3
+      Intensity: 1
+    ColorMask:
+      Mode: 0
+      Painted: {fileID: 0}
+      MinSaturation: 0.25
+    Flutter:
+      Mode: 0
+      Painted: {fileID: 0}
+      Strength: 1
+      Height: 1
+      LeafWidth: 0.02
+    Translucency:
+      Mode: 0
+      Painted: {fileID: 0}
+  - Name: snow-bush-01
+    Id: ocb_snow_bush_01
+    Input: {fileID: 2800000, guid: 19b8ad24abbbf6440b0ffd3188019b3e, type: 3}
+    Settings:
+      Red: 0.9
+      Green: 0.92
+      Blue: 0.92
+      Gamma: 1.3
+      Highlights: 0.85
+      FoliageBrightness: 1
+      EdgeBlur: 5
+      Smoothing: 2
+      Specular:
+        Min: 0.02
+        Max: 0.3
+        Contrast: 1.5
+      Occlusion: 0.45
+      Translucency:
+        Min: 0.03
+        Max: 0.36
+        Contrast: 1.25
+      NormalStrength: 2.62
+      NormalRoundness: 1
+      Shape: 1
+    Emission:
+      Mode: 0
+      Painted: {fileID: 0}
+      GlowColor: {r: 0.2, g: 0.4, b: 1, a: 1}
+      HueRange: 0.08
+      MinSaturation: 0.35
+      MinBrightness: 0.3
+      Intensity: 1
+    ColorMask:
+      Mode: 0
+      Painted: {fileID: 0}
+      MinSaturation: 0.25
+    Flutter:
+      Mode: 0
+      Painted: {fileID: 0}
+      Strength: 1
+      Height: 1
+      LeafWidth: 0.02
+    Translucency:
+      Mode: 0
+      Painted: {fileID: 0}
+  - Name: snow-bush-02
+    Id: ocb_snow_bush_02
+    Input: {fileID: 2800000, guid: 6c74fab6301acbc4ebcb59d174465953, type: 3}
+    Settings:
+      Red: 1.03
+      Green: 1.05
+      Blue: 1.05
+      Gamma: 1.45
+      Highlights: 0.95
+      FoliageBrightness: 1
+      EdgeBlur: 5
+      Smoothing: 2
+      Specular:
+        Min: 0.02
+        Max: 0.3
+        Contrast: 1.5
+      Occlusion: 0.45
+      Translucency:
+        Min: 0.03
+        Max: 0.36
+        Contrast: 1.25
+      NormalStrength: 2.25
+      NormalRoundness: 1
+      Shape: 1
+    Emission:
+      Mode: 0
+      Painted: {fileID: 0}
+      GlowColor: {r: 0.2, g: 0.4, b: 1, a: 1}
+      HueRange: 0.08
+      MinSaturation: 0.35
+      MinBrightness: 0.3
+      Intensity: 1
+    ColorMask:
+      Mode: 0
+      Painted: {fileID: 0}
+      MinSaturation: 0.25
+    Flutter:
+      Mode: 0
+      Painted: {fileID: 0}
+      Strength: 1
+      Height: 1
+      LeafWidth: 0.02
+    Translucency:
+      Mode: 0
+      Painted: {fileID: 0}

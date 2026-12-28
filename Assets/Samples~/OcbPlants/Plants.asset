@@ -1,0 +1,378 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bc9b056b70948e4592523968ec15d53, type: 3}
+  m_Name: Plants
+  m_EditorClassIdentifier: 
+  OutputFolder: Plants
+  AutoCreate: 1
+  BundlePath: '#@modfolder:Resources/Plants.unity3d'
+  Plants:
+  - Name: cabbage.grown
+    Id: ocb_grass_cabbage_grown
+    Input: {fileID: 2800000, guid: 4449d30361130b445b12bff11c8f37ab, type: 3}
+    Settings:
+      Red: 0.6
+      Green: 0.58
+      Blue: 0.56
+      Gamma: 1.05
+      Highlights: 0.65
+      FoliageBrightness: 1.2
+      EdgeBlur: 0
+      Smoothing: 2
+      Specular:
+        Min: 0.02
+        Max: 0.36
+        Contrast: 1.5
+      Occlusion: 0.7
+      Translucency:
+        Min: 0.02
+        Max: 0.42
+        Contrast: 1.25
+      NormalStrength: 3.38
+      NormalRoundness: 1
+      Shape: 1
+    Emission:
+      Mode: 0
+      Painted: {fileID: 0}
+      GlowColor: {r: 0.2, g: 0.4, b: 1, a: 1}
+      HueRange: 0.08
+      MinSaturation: 0.35
+      MinBrightness: 0.3
+      Intensity: 1
+    ColorMask:
+      Mode: 0
+      Painted: {fileID: 0}
+      MinSaturation: 0.25
+    Flutter:
+      Mode: 0
+      Painted: {fileID: 0}
+      Strength: 1
+      Height: 1
+      LeafWidth: 0.02
+    Translucency:
+      Mode: 0
+      Painted: {fileID: 0}
+  - Name: cabbage.small
+    Id: ocb_grass_cabbage_small
+    Input: {fileID: 2800000, guid: 6582b3cd824410d4299004046494a89c, type: 3}
+    Settings:
+      Red: 0.6
+      Green: 0.58
+      Blue: 0.56
+      Gamma: 1.05
+      Highlights: 0.65
+      FoliageBrightness: 1.2
+      EdgeBlur: 0
+      Smoothing: 2
+      Specular:
+        Min: 0.02
+        Max: 0.36
+        Contrast: 1.5
+      Occlusion: 0.7
+      Translucency:
+        Min: 0.02
+        Max: 0.42
+        Contrast: 1.25
+      NormalStrength: 3.38
+      NormalRoundness: 1
+      Shape: 1
+    Emission:
+      Mode: 0
+      Painted: {fileID: 0}
+      GlowColor: {r: 0.2, g: 0.4, b: 1, a: 1}
+      HueRange: 0.08
+      MinSaturation: 0.35
+      MinBrightness: 0.3
+      Intensity: 1
+    ColorMask:
+      Mode: 0
+      Painted: {fileID: 0}
+      MinSaturation: 0.25
+    Flutter:
+      Mode: 0
+      Painted: {fileID: 0}
+      Strength: 1
+      Height: 1
+      LeafWidth: 0.02
+    Translucency:
+      Mode: 0
+      Painted: {fileID: 0}
+  - Name: onion.grown
+    Id: ocb_grass_onion_grown
+    Input: {fileID: 2800000, guid: 1c996012eda9eba4d97f85ac98780618, type: 3}
+    Settings:
+      Red: 0.9
+      Green: 0.8
+      Blue: 0.9
+      Gamma: 0.85
+      Highlights: 0.95
+      FoliageBrightness: 0.55
+      EdgeBlur: 0
+      Smoothing: 2
+      Specular:
+        Min: 0.02
+        Max: 0.34
+        Contrast: 1.5
+      Occlusion: 0.7
+      Translucency:
+        Min: 0.03
+        Max: 0.55
+        Contrast: 1.1
+      NormalStrength: 3.44
+      NormalRoundness: 1
+      Shape: 1
+    Emission:
+      Mode: 0
+      Painted: {fileID: 0}
+      GlowColor: {r: 0.2, g: 0.4, b: 1, a: 1}
+      HueRange: 0.08
+      MinSaturation: 0.35
+      MinBrightness: 0.3
+      Intensity: 1
+    ColorMask:
+      Mode: 0
+      Painted: {fileID: 0}
+      MinSaturation: 0.25
+    Flutter:
+      Mode: 0
+      Painted: {fileID: 0}
+      Strength: 1
+      Height: 1
+      LeafWidth: 0.02
+    Translucency:
+      Mode: 0
+      Painted: {fileID: 0}
+  - Name: onion.small
+    Id: ocb_grass_onion_small
+    Input: {fileID: 2800000, guid: 8a133613b30336648a7aea97ae8148e8, type: 3}
+    Settings:
+      Red: 0.9
+      Green: 0.8
+      Blue: 0.9
+      Gamma: 0.85
+      Highlights: 0.95
+      FoliageBrightness: 0.55
+      EdgeBlur: 0
+      Smoothing: 2
+      Specular:
+        Min: 0.02
+        Max: 0.34
+        Contrast: 1.5
+      Occlusion: 0.7
+      Translucency:
+        Min: 0.03
+        Max: 0.55
+        Contrast: 1.1
+      NormalStrength: 3.44
+      NormalRoundness: 1
+      Shape: 1
+    Emission:
+      Mode: 0
+      Painted: {fileID: 0}
+      GlowColor: {r: 0.2, g: 0.4, b: 1, a: 1}
+      HueRange: 0.08
+      MinSaturation: 0.35
+      MinBrightness: 0.3
+      Intensity: 1
+    ColorMask:
+      Mode: 0
+      Painted: {fileID: 0}
+      MinSaturation: 0.25
+    Flutter:
+      Mode: 0
+      Painted: {fileID: 0}
+      Strength: 1
+      Height: 1
+      LeafWidth: 0.02
+    Translucency:
+      Mode: 0
+      Painted: {fileID: 0}
+  - Name: tomato.grown
+    Id: ocb_grass_tomato_grown
+    Input: {fileID: 2800000, guid: 14b2be907ac2c3f4bb947ca334b498dc, type: 3}
+    Settings:
+      Red: 0.76
+      Green: 0.59
+      Blue: 0.75
+      Gamma: 0.75
+      Highlights: 0.6
+      FoliageBrightness: 0.9
+      EdgeBlur: 8.485281
+      Smoothing: 2
+      Specular:
+        Min: 0.02
+        Max: 0.32
+        Contrast: 2
+      Occlusion: 0.7
+      Translucency:
+        Min: 0.03
+        Max: 0.52
+        Contrast: 1.1
+      NormalStrength: 3.5
+      NormalRoundness: 1
+      Shape: 1
+    Emission:
+      Mode: 0
+      Painted: {fileID: 0}
+      GlowColor: {r: 0.2, g: 0.4, b: 1, a: 1}
+      HueRange: 0.08
+      MinSaturation: 0.35
+      MinBrightness: 0.3
+      Intensity: 1
+    ColorMask:
+      Mode: 0
+      Painted: {fileID: 0}
+      MinSaturation: 0.25
+    Flutter:
+      Mode: 0
+      Painted: {fileID: 0}
+      Strength: 1
+      Height: 1
+      LeafWidth: 0.02
+    Translucency:
+      Mode: 0
+      Painted: {fileID: 0}
+  - Name: tomato.small
+    Id: ocb_grass_tomato_small
+    Input: {fileID: 2800000, guid: 2269c5d4a535df1408776bf92b8b18e2, type: 3}
+    Settings:
+      Red: 0.59
+      Green: 0.53
+      Blue: 0.56
+      Gamma: 0.9
+      Highlights: 1.1
+      FoliageBrightness: 0.85
+      EdgeBlur: 8.485281
+      Smoothing: 2
+      Specular:
+        Min: 0.02
+        Max: 0.32
+        Contrast: 2
+      Occlusion: 0.7
+      Translucency:
+        Min: 0.03
+        Max: 0.52
+        Contrast: 1.1
+      NormalStrength: 2.3
+      NormalRoundness: 1
+      Shape: 1
+    Emission:
+      Mode: 0
+      Painted: {fileID: 0}
+      GlowColor: {r: 0.2, g: 0.4, b: 1, a: 1}
+      HueRange: 0.08
+      MinSaturation: 0.35
+      MinBrightness: 0.3
+      Intensity: 1
+    ColorMask:
+      Mode: 0
+      Painted: {fileID: 0}
+      MinSaturation: 0.25
+    Flutter:
+      Mode: 0
+      Painted: {fileID: 0}
+      Strength: 1
+      Height: 1
+      LeafWidth: 0.02
+    Translucency:
+      Mode: 0
+      Painted: {fileID: 0}
+  - Name: wheat.grown
+    Id: ocb_grass_wheat_grown
+    Input: {fileID: 2800000, guid: 4ce29cc73f0582b42a74f8621da35e17, type: 3}
+    Settings:
+      Red: 0.78
+      Green: 0.75
+      Blue: 0.85
+      Gamma: 1.25
+      Highlights: 0.6
+      FoliageBrightness: 1
+      EdgeBlur: 0
+      Smoothing: 2
+      Specular:
+        Min: 0.02
+        Max: 0.32
+        Contrast: 1.5
+      Occlusion: 0.7
+      Translucency:
+        Min: 0.03
+        Max: 0.55
+        Contrast: 1.1
+      NormalStrength: 3.58
+      NormalRoundness: 1
+      Shape: 1
+    Emission:
+      Mode: 0
+      Painted: {fileID: 0}
+      GlowColor: {r: 0.2, g: 0.4, b: 1, a: 1}
+      HueRange: 0.08
+      MinSaturation: 0.35
+      MinBrightness: 0.3
+      Intensity: 1
+    ColorMask:
+      Mode: 0
+      Painted: {fileID: 0}
+      MinSaturation: 0.25
+    Flutter:
+      Mode: 0
+      Painted: {fileID: 0}
+      Strength: 1
+      Height: 1
+      LeafWidth: 0.02
+    Translucency:
+      Mode: 0
+      Painted: {fileID: 0}
+  - Name: wheat.small
+    Id: ocb_grass_wheat_small
+    Input: {fileID: 2800000, guid: cf0d0833fb225e44294db6de60fff27b, type: 3}
+    Settings:
+      Red: 0.81
+      Green: 0.8
+      Blue: 0.91
+      Gamma: 1.4
+      Highlights: 0.6
+      FoliageBrightness: 1
+      EdgeBlur: 0
+      Smoothing: 2
+      Specular:
+        Min: 0.02
+        Max: 0.32
+        Contrast: 1.5
+      Occlusion: 0.7
+      Translucency:
+        Min: 0.03
+        Max: 0.55
+        Contrast: 1.1
+      NormalStrength: 3.58
+      NormalRoundness: 1
+      Shape: 1
+    Emission:
+      Mode: 0
+      Painted: {fileID: 0}
+      GlowColor: {r: 0.2, g: 0.4, b: 1, a: 1}
+      HueRange: 0.08
+      MinSaturation: 0.35
+      MinBrightness: 0.3
+      Intensity: 1
+    ColorMask:
+      Mode: 0
+      Painted: {fileID: 0}
+      MinSaturation: 0.25
+    Flutter:
+      Mode: 0
+      Painted: {fileID: 0}
+      Strength: 1
+      Height: 1
+      LeafWidth: 0.02
+    Translucency:
+      Mode: 0
+      Painted: {fileID: 0}

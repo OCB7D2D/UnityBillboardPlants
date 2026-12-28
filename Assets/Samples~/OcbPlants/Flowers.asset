@@ -1,0 +1,423 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bc9b056b70948e4592523968ec15d53, type: 3}
+  m_Name: Flowers
+  m_EditorClassIdentifier: 
+  OutputFolder: Flowers
+  AutoCreate: 1
+  BundlePath: '#@modfolder:Resources/Flowers.unity3d'
+  Plants:
+  - Name: flower01
+    Id: ocb_flower_01
+    Input: {fileID: 2800000, guid: 92c47139aff084642acd977fbc293493, type: 3}
+    Settings:
+      Red: 0.89
+      Green: 0.74
+      Blue: 0.87
+      Gamma: 1.4
+      Highlights: 1.25
+      FoliageBrightness: 0.9
+      EdgeBlur: 3
+      Smoothing: 2
+      Specular:
+        Min: 0.02
+        Max: 0.33
+        Contrast: 1.5
+      Occlusion: 0.7
+      Translucency:
+        Min: 0.03
+        Max: 0.55
+        Contrast: 1.1
+      NormalStrength: 2.5
+      NormalRoundness: 1
+      Shape: 1
+    Emission:
+      Mode: 0
+      Painted: {fileID: 0}
+      GlowColor: {r: 0.2, g: 0.4, b: 1, a: 1}
+      HueRange: 0.08
+      MinSaturation: 0.35
+      MinBrightness: 0.3
+      Intensity: 1
+    ColorMask:
+      Mode: 0
+      Painted: {fileID: 0}
+      MinSaturation: 0.25
+    Flutter:
+      Mode: 0
+      Painted: {fileID: 0}
+      Strength: 1
+      Height: 1
+      LeafWidth: 0.02
+    Translucency:
+      Mode: 0
+      Painted: {fileID: 0}
+  - Name: flower02
+    Id: ocb_flower_02
+    Input: {fileID: 2800000, guid: b7f9ac280ec749d48a89e87c19a0af89, type: 3}
+    Settings:
+      Red: 0.81
+      Green: 0.76
+      Blue: 0.78
+      Gamma: 1.1
+      Highlights: 1.15
+      FoliageBrightness: 0.65
+      EdgeBlur: 0
+      Smoothing: 2
+      Specular:
+        Min: 0.02
+        Max: 0.33
+        Contrast: 1.5
+      Occlusion: 0.7
+      Translucency:
+        Min: 0.03
+        Max: 0.55
+        Contrast: 1.1
+      NormalStrength: 3.5
+      NormalRoundness: 1
+      Shape: 1
+    Emission:
+      Mode: 0
+      Painted: {fileID: 0}
+      GlowColor: {r: 0.2, g: 0.4, b: 1, a: 1}
+      HueRange: 0.08
+      MinSaturation: 0.35
+      MinBrightness: 0.3
+      Intensity: 1
+    ColorMask:
+      Mode: 0
+      Painted: {fileID: 0}
+      MinSaturation: 0.25
+    Flutter:
+      Mode: 0
+      Painted: {fileID: 0}
+      Strength: 1
+      Height: 1
+      LeafWidth: 0.02
+    Translucency:
+      Mode: 0
+      Painted: {fileID: 0}
+  - Name: flower03
+    Id: ocb_flower_03
+    Input: {fileID: 2800000, guid: c253d9521b1ad3446a6be113663ceb55, type: 3}
+    Settings:
+      Red: 0.92
+      Green: 0.89
+      Blue: 0.93
+      Gamma: 0.8
+      Highlights: 0.6
+      FoliageBrightness: 0.7
+      EdgeBlur: 4
+      Smoothing: 2
+      Specular:
+        Min: 0.02
+        Max: 0.33
+        Contrast: 1.5
+      Occlusion: 0.7
+      Translucency:
+        Min: 0.03
+        Max: 0.55
+        Contrast: 1.1
+      NormalStrength: 3
+      NormalRoundness: 1
+      Shape: 1
+    Emission:
+      Mode: 0
+      Painted: {fileID: 0}
+      GlowColor: {r: 0.2, g: 0.4, b: 1, a: 1}
+      HueRange: 0.08
+      MinSaturation: 0.35
+      MinBrightness: 0.3
+      Intensity: 1
+    ColorMask:
+      Mode: 0
+      Painted: {fileID: 0}
+      MinSaturation: 0.25
+    Flutter:
+      Mode: 0
+      Painted: {fileID: 0}
+      Strength: 1
+      Height: 1
+      LeafWidth: 0.02
+    Translucency:
+      Mode: 0
+      Painted: {fileID: 0}
+  - Name: flower04
+    Id: ocb_flower_04
+    Input: {fileID: 2800000, guid: 5cefab54a59078048b601d6fc7e82ed1, type: 3}
+    Settings:
+      Red: 0.94
+      Green: 0.83
+      Blue: 0.93
+      Gamma: 1
+      Highlights: 0.6
+      FoliageBrightness: 0.9
+      EdgeBlur: 0
+      Smoothing: 2
+      Specular:
+        Min: 0.02
+        Max: 0.33
+        Contrast: 1.5
+      Occlusion: 0.7
+      Translucency:
+        Min: 0.03
+        Max: 0.55
+        Contrast: 1.1
+      NormalStrength: 3
+      NormalRoundness: 1
+      Shape: 1
+    Emission:
+      Mode: 0
+      Painted: {fileID: 0}
+      GlowColor: {r: 0.2, g: 0.4, b: 1, a: 1}
+      HueRange: 0.08
+      MinSaturation: 0.35
+      MinBrightness: 0.3
+      Intensity: 1
+    ColorMask:
+      Mode: 0
+      Painted: {fileID: 0}
+      MinSaturation: 0.25
+    Flutter:
+      Mode: 0
+      Painted: {fileID: 0}
+      Strength: 1
+      Height: 1
+      LeafWidth: 0.02
+    Translucency:
+      Mode: 0
+      Painted: {fileID: 0}
+  - Name: flower05
+    Id: ocb_flower_05
+    Input: {fileID: 2800000, guid: 621ab2c90c320974e856623dcfd5dde3, type: 3}
+    Settings:
+      Red: 0.95
+      Green: 0.89
+      Blue: 0.92
+      Gamma: 0.85
+      Highlights: 0.6
+      FoliageBrightness: 0.6
+      EdgeBlur: 5
+      Smoothing: 2
+      Specular:
+        Min: 0.02
+        Max: 0.33
+        Contrast: 1.5
+      Occlusion: 0.7
+      Translucency:
+        Min: 0.03
+        Max: 0.55
+        Contrast: 1.1
+      NormalStrength: 2.9
+      NormalRoundness: 1
+      Shape: 1
+    Emission:
+      Mode: 0
+      Painted: {fileID: 0}
+      GlowColor: {r: 0.2, g: 0.4, b: 1, a: 1}
+      HueRange: 0.08
+      MinSaturation: 0.35
+      MinBrightness: 0.3
+      Intensity: 1
+    ColorMask:
+      Mode: 0
+      Painted: {fileID: 0}
+      MinSaturation: 0.25
+    Flutter:
+      Mode: 0
+      Painted: {fileID: 0}
+      Strength: 1
+      Height: 1
+      LeafWidth: 0.02
+    Translucency:
+      Mode: 0
+      Painted: {fileID: 0}
+  - Name: flower06
+    Id: ocb_flower_06
+    Input: {fileID: 2800000, guid: 7e4fc79184680424c855b437debd995d, type: 3}
+    Settings:
+      Red: 0.9
+      Green: 0.84
+      Blue: 0.86
+      Gamma: 1.1
+      Highlights: 1
+      FoliageBrightness: 0.8
+      EdgeBlur: 8
+      Smoothing: 2
+      Specular:
+        Min: 0.02
+        Max: 0.33
+        Contrast: 1.5
+      Occlusion: 0.7
+      Translucency:
+        Min: 0.03
+        Max: 0.55
+        Contrast: 1.1
+      NormalStrength: 3.5
+      NormalRoundness: 1
+      Shape: 1
+    Emission:
+      Mode: 0
+      Painted: {fileID: 0}
+      GlowColor: {r: 0.2, g: 0.4, b: 1, a: 1}
+      HueRange: 0.08
+      MinSaturation: 0.35
+      MinBrightness: 0.3
+      Intensity: 1
+    ColorMask:
+      Mode: 0
+      Painted: {fileID: 0}
+      MinSaturation: 0.25
+    Flutter:
+      Mode: 0
+      Painted: {fileID: 0}
+      Strength: 1
+      Height: 1
+      LeafWidth: 0.02
+    Translucency:
+      Mode: 0
+      Painted: {fileID: 0}
+  - Name: flower07
+    Id: ocb_flower_07
+    Input: {fileID: 2800000, guid: f4ce5b2d05ece3e4ba74ad1d26080394, type: 3}
+    Settings:
+      Red: 0.83
+      Green: 0.72
+      Blue: 0.84
+      Gamma: 0.9
+      Highlights: 0.85
+      FoliageBrightness: 1.05
+      EdgeBlur: 8
+      Smoothing: 2
+      Specular:
+        Min: 0.02
+        Max: 0.33
+        Contrast: 1.5
+      Occlusion: 0.7
+      Translucency:
+        Min: 0.03
+        Max: 0.55
+        Contrast: 1.1
+      NormalStrength: 3.5
+      NormalRoundness: 1
+      Shape: 1
+    Emission:
+      Mode: 0
+      Painted: {fileID: 0}
+      GlowColor: {r: 0.2, g: 0.4, b: 1, a: 1}
+      HueRange: 0.08
+      MinSaturation: 0.35
+      MinBrightness: 0.3
+      Intensity: 1
+    ColorMask:
+      Mode: 0
+      Painted: {fileID: 0}
+      MinSaturation: 0.25
+    Flutter:
+      Mode: 0
+      Painted: {fileID: 0}
+      Strength: 1
+      Height: 1
+      LeafWidth: 0.02
+    Translucency:
+      Mode: 0
+      Painted: {fileID: 0}
+  - Name: flower08
+    Id: ocb_flower_08
+    Input: {fileID: 2800000, guid: 2c3b1c72612465649995ed567e10f2fd, type: 3}
+    Settings:
+      Red: 0.93
+      Green: 0.87
+      Blue: 0.91
+      Gamma: 0.9
+      Highlights: 1.25
+      FoliageBrightness: 0.5
+      EdgeBlur: 3
+      Smoothing: 2
+      Specular:
+        Min: 0.02
+        Max: 0.33
+        Contrast: 1.5
+      Occlusion: 0.7
+      Translucency:
+        Min: 0.03
+        Max: 0.55
+        Contrast: 1.1
+      NormalStrength: 2.5
+      NormalRoundness: 1
+      Shape: 1
+    Emission:
+      Mode: 0
+      Painted: {fileID: 0}
+      GlowColor: {r: 0.2, g: 0.4, b: 1, a: 1}
+      HueRange: 0.08
+      MinSaturation: 0.35
+      MinBrightness: 0.3
+      Intensity: 1
+    ColorMask:
+      Mode: 0
+      Painted: {fileID: 0}
+      MinSaturation: 0.25
+    Flutter:
+      Mode: 0
+      Painted: {fileID: 0}
+      Strength: 1
+      Height: 1
+      LeafWidth: 0.02
+    Translucency:
+      Mode: 0
+      Painted: {fileID: 0}
+  - Name: flower09
+    Id: ocb_flower_09
+    Input: {fileID: 2800000, guid: 105d17173497d8a46af39d4f53f3d87f, type: 3}
+    Settings:
+      Red: 0.99
+      Green: 0.95
+      Blue: 0.98
+      Gamma: 1
+      Highlights: 0.75
+      FoliageBrightness: 0.7
+      EdgeBlur: 5
+      Smoothing: 2
+      Specular:
+        Min: 0.02
+        Max: 0.33
+        Contrast: 1.5
+      Occlusion: 0.7
+      Translucency:
+        Min: 0.03
+        Max: 0.55
+        Contrast: 1.1
+      NormalStrength: 3
+      NormalRoundness: 1
+      Shape: 1
+    Emission:
+      Mode: 0
+      Painted: {fileID: 0}
+      GlowColor: {r: 0.2, g: 0.4, b: 1, a: 1}
+      HueRange: 0.08
+      MinSaturation: 0.35
+      MinBrightness: 0.3
+      Intensity: 1
+    ColorMask:
+      Mode: 0
+      Painted: {fileID: 0}
+      MinSaturation: 0.25
+    Flutter:
+      Mode: 0
+      Painted: {fileID: 0}
+      Strength: 1
+      Height: 1
+      LeafWidth: 0.02
+    Translucency:
+      Mode: 0
+      Painted: {fileID: 0}
