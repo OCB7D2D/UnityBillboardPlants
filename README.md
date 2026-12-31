@@ -43,6 +43,11 @@ a starting point for your own plants.
 
 ## Changelog
 
+### Unreleased
+
+- Take the albedo, AOST and normal map of a plant from own images, or its
+  specular and occlusion channels, and occlusion from a height image
+
 ### Version 1.0.0
 
 - Initial version

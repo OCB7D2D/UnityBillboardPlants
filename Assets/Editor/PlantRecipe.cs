@@ -32,6 +32,16 @@ namespace OcbBillboardPlants
 		Painted
 	}
 
+	public enum AostMode
+	{
+		// Created from the input image
+		Create,
+		// One finished image
+		Image,
+		// Own images for some of the channels
+		Channels
+	}
+
 	[Serializable]
 	public class PlantEntry
 	{
@@ -44,6 +54,27 @@ namespace OcbBillboardPlants
 
 		[Tooltip("Image of the plant with a transparent background")]
 		public Texture2D Input;
+
+		[Tooltip("Albedo to use instead of the one created from the input")]
+		public Texture2D Albedo;
+
+		[Tooltip("Normal map to use instead of the one created from the input")]
+		public Texture2D Normal;
+
+		[Tooltip("Height of the parts, near is bright, used for the occlusion")]
+		public Texture2D Height;
+
+		[Tooltip("Where the AOST map comes from")]
+		public AostMode AostSource = AostMode.Create;
+
+		[Tooltip("Only used if the AOST source is `Image`")]
+		public Texture2D Aost;
+
+		[Tooltip("Grayscale image for AOST red, or empty to create it")]
+		public Texture2D Specular;
+
+		[Tooltip("Grayscale image for AOST green, or empty to create it")]
+		public Texture2D Occlusion;
 
 		public PlantSettings Settings = new PlantSettings();
 

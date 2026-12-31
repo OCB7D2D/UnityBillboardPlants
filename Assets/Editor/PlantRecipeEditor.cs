@@ -139,6 +139,20 @@ namespace OcbBillboardPlants
 			EditorGUILayout.PropertyField(plant.FindPropertyRelative("Input"));
 			EditorGUILayout.PropertyField(plant.FindPropertyRelative("Name"));
 			EditorGUILayout.PropertyField(plant.FindPropertyRelative("Id"));
+			EditorGUILayout.PropertyField(plant.FindPropertyRelative("Albedo"));
+			EditorGUILayout.PropertyField(plant.FindPropertyRelative("Normal"));
+			EditorGUILayout.PropertyField(plant.FindPropertyRelative("Height"));
+			var source = plant.FindPropertyRelative("AostSource");
+			EditorGUILayout.PropertyField(source, new GUIContent("AOST Source"));
+			EditorGUI.indentLevel++;
+			if (source.enumValueIndex == (int)AostMode.Image)
+				EditorGUILayout.PropertyField(plant.FindPropertyRelative("Aost"), new GUIContent("AOST"));
+			else if (source.enumValueIndex == (int)AostMode.Channels)
+			{
+				EditorGUILayout.PropertyField(plant.FindPropertyRelative("Specular"));
+				EditorGUILayout.PropertyField(plant.FindPropertyRelative("Occlusion"));
+			}
+			EditorGUI.indentLevel--;
 			var settings = plant.FindPropertyRelative("Settings");
 			var end = settings.GetEndProperty();
 			for (var child = settings.Copy(); child.NextVisible(child.propertyPath == settings.propertyPath)
@@ -262,7 +276,8 @@ namespace OcbBillboardPlants
 
 		// Names of painted maps, e.g. `poppy.emission.png` next to `poppy.png`
 		static readonly string[] Suffixes = { "emission", "colormask", "flutter", "translucency" };
-		static readonly string[] Created = { "albedo", "aost", "normal" };
+		static readonly string[] Created = { "albedo", "aost", "normal", "height",
+			"specular", "occlusion" };
 
 		public static void AddPlants(PlantRecipe recipe, IEnumerable<string> paths)
 		{
@@ -279,6 +294,21 @@ namespace OcbBillboardPlants
 				var plant = new PlantEntry { Input = texture };
 				var stem = file.Substring(0, file.Length - Path.GetExtension(file).Length);
 				var maps = new ExtraMap[] { plant.Emission, plant.ColorMask, plant.Flutter, plant.Translucency };
+				// Files in the output folder were created before, not provided
+				if (Path.GetDirectoryName(file).Replace('\\', '/') != PlantCreator.GetFolder(recipe))
+				{
+					Texture2D Find(string name) => AssetDatabase.LoadAssetAtPath<Texture2D>(
+						$"{stem}.{name}{Path.GetExtension(file)}");
+					plant.Albedo = Find("albedo");
+					plant.Aost = Find("aost");
+					plant.Normal = Find("normal");
+					plant.Height = Find("height");
+					plant.Specular = Find("specular");
+					plant.Occlusion = Find("occlusion");
+					if (plant.Aost != null) plant.AostSource = AostMode.Image;
+					else if (plant.Specular != null || plant.Occlusion != null)
+						plant.AostSource = AostMode.Channels;
+				}
 				for (int i = 0; i < maps.Length; i++)
 				{
 					maps[i].Painted = AssetDatabase.LoadAssetAtPath<Texture2D>(

@@ -15,6 +15,39 @@ same works for the other maps.
 All need OcbPrettyGrass 0.8.0 or later. Without a translucency map the blue
 channel of AOST is used, so only paint one if it should differ.
 
+## Normal and height sources
+
+The normal and AOST maps are created from the colors of the input, which mostly
+shows edges and veins. Better sources can be assigned to a plant:
+
+- **Normal**: a plain normal map (OpenGL, Y up). It is converted into the format
+  of the game and used instead of the created one. Normal Strength, Normal
+  Roundness and Shape have no effect then.
+- **Height**: a grayscale image, near parts bright. Occlusion is then taken from
+  the depth of the parts instead of their brightness. The average stays the
+  same, so the plant does not get darker.
+
+Such maps can be made with AI models like Marigold. `poppy.normal.png` and
+`poppy.height.png` next to `poppy.png` are used automatically when dropped.
+
+## Own albedo and AOST
+
+Every map can be your own. An assigned **Albedo** is used as it is, and the
+color settings have no effect then. **AOST Source** sets where the AOST map
+comes from:
+
+- **Create**: all channels are created from the input (default).
+- **Image**: one finished AOST image, used as it is.
+- **Channels**: grayscale images for **Specular** (red) and **Occlusion**
+  (green). An empty one is created. An own occlusion also darkens a created
+  specular and translucency. For own translucency use the Translucency map
+  above.
+
+The input is still needed, the other maps are created from it. Files like
+`poppy.albedo.png`, `poppy.aost.png`, `poppy.specular.png` and
+`poppy.occlusion.png` next to `poppy.png` are used automatically when dropped,
+unless they are in the output folder.
+
 ## Emission
 
 Parts with a color similar to **Glow Color** will glow. Pick the color from the
