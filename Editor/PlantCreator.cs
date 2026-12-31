@@ -61,6 +61,14 @@ namespace OcbBillboardPlants
 				plant.OutputName, StringComparison.OrdinalIgnoreCase)) > 1)
 				return $"More than one plant is named {plant.OutputName}";
 			var sources = new List<Texture2D> { plant.Input };
+			if (plant.AostSource == AostMode.Image && plant.Aost == null)
+				return "No AOST image";
+			foreach (var source in OwnMaps(plant))
+			{
+				if (source.width != plant.Input.width || source.height != plant.Input.height)
+					return $"{source.name} must have the size of the input";
+				sources.Add(source);
+			}
 			foreach (var (name, map) in ExtraMaps(plant))
 			{
 				if (map.Mode != MapMode.Painted) continue;
@@ -89,9 +97,8 @@ namespace OcbBillboardPlants
 		// Make all input and painted images readable for the creator
 		public static void FixImportSettings(PlantEntry plant)
 		{
-			var sources = new List<Texture2D> { plant.Input };
-			sources.AddRange(ExtraMaps(plant).Select(extra => extra.Map.Painted));
-			foreach (var source in sources.Where(source => source != null))
+			var sources = GetSources(plant);
+			foreach (var source in sources)
 			{
 				var path = AssetDatabase.GetAssetPath(source);
 				if (!(AssetImporter.GetAtPath(path) is TextureImporter importer)) continue;
@@ -105,6 +112,22 @@ namespace OcbBillboardPlants
 				importer.SaveAndReimport();
 			}
 		}
+
+		// Assigned images that replace parts of the creation
+		private static IEnumerable<Texture2D> OwnMaps(PlantEntry plant)
+		{
+			var maps = new List<Texture2D> { plant.Albedo, plant.Normal, plant.Height };
+			if (plant.AostSource == AostMode.Image) maps.Add(plant.Aost);
+			else if (plant.AostSource == AostMode.Channels)
+				maps.AddRange(new[] { plant.Specular, plant.Occlusion });
+			return maps.Where(map => map != null);
+		}
+
+		// All images a plant is created from
+		private static IEnumerable<Texture2D> GetSources(PlantEntry plant) =>
+			new[] { plant.Input }.Concat(OwnMaps(plant))
+				.Concat(ExtraMaps(plant).Select(extra => extra.Map.Painted))
+				.Where(source => source != null);
 
 		public static bool IsOutdated(PlantRecipe recipe, PlantEntry plant) =>
 			GetState(recipe, plant) != ReadState(recipe, plant);
@@ -128,11 +151,17 @@ namespace OcbBillboardPlants
 			var median = PlantMaps.FilterMedian(filled, w, h, settings.Smoothing);
 			var alpha = new float[w * h];
 			for (int i = 0; i < alpha.Length; i++) alpha[i] = pixels[i].a / 255f;
-			var albedo = PlantMaps.CreateAlbedo(settings, pixels, filled, w, h);
-			var aost = PlantMaps.CreateAOST(settings, median, alpha, w, h);
+			var albedo = plant.Albedo != null ? plant.Albedo.GetPixels32()
+				: PlantMaps.CreateAlbedo(settings, pixels, filled, w, h);
+			bool channels = plant.AostSource == AostMode.Channels;
+			var aost = plant.AostSource == AostMode.Image ? plant.Aost.GetPixels32()
+				: PlantMaps.CreateAOST(settings, median, alpha, w, h, Gray(plant.Height),
+					channels ? Gray(plant.Specular) : null,
+					channels ? Gray(plant.Occlusion) : null);
 			var maps = new Dictionary<string, Color32[]> {
 				{ "albedo", albedo }, { "aost", aost },
-				{ "normal", PlantMaps.CreateNormal(settings, median, alpha, w, h) } };
+				{ "normal", plant.Normal == null ? PlantMaps.CreateNormal(settings, median, alpha, w, h)
+					: PlantMaps.ConvertNormal(plant.Normal.GetPixels32(), alpha) } };
 			foreach (var (name, map) in ExtraMaps(plant))
 			{
 				if (map.Mode == MapMode.Painted) maps[name] = map.Painted.GetPixels32();
@@ -163,6 +192,10 @@ namespace OcbBillboardPlants
 			Debug.Log($"[BillboardPlants] Created textures of {plant.OutputName} in {timer.ElapsedMilliseconds}ms");
 			return true;
 		}
+
+		// Values of a grayscale image, or null if there is none
+		private static float[] Gray(Texture2D image) => image == null ? null
+			: Array.ConvertAll(image.GetPixels32(), c => c.r / 255f);
 
 		private static void WriteTexture(string path, string map, Color32[] pixels, int w, int h)
 		{
@@ -204,10 +237,8 @@ namespace OcbBillboardPlants
 		{
 			var state = new StringBuilder($"{Version}\n{GetFolder(recipe)}\n");
 			state.Append(JsonUtility.ToJson(plant) + "\n");
-			var sources = new List<Texture2D> { plant.Input };
-			sources.AddRange(ExtraMaps(plant).Select(extra => extra.Map.Painted));
-			foreach (var source in sources)
-				if (source != null) state.Append(AssetDatabase.GetAssetDependencyHash(
+			foreach (var source in GetSources(plant))
+				state.Append(AssetDatabase.GetAssetDependencyHash(
 					AssetDatabase.GetAssetPath(source)) + "\n");
 			using (var md5 = MD5.Create())
 				foreach (var map in GetMaps(plant))

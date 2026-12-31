@@ -47,7 +47,9 @@ namespace OcbBillboardPlants
 		}
 
 		// Red is specular, green is occlusion and blue is translucency/smoothness
-		public static Color32[] CreateAOST(PlantSettings settings, Color32[] median, float[] alpha, int w, int h)
+		public static Color32[] CreateAOST(PlantSettings settings,
+			Color32[] median, float[] alpha, int w, int h, float[] height = null,
+			float[] ownSpecular = null, float[] ownOcclusion = null)
 		{
 			int size = w * h;
 			var result = new Color32[size];
@@ -59,7 +61,13 @@ namespace OcbBillboardPlants
 				specular[i] = c.r * 0.45f + c.g * 0.2f + c.b * 0.35f;
 				translucency[i] = Mathf.Max(c.r, c.b) * 0.25f + c.g * 0.75f;
 			}
-			var occlusion = CreateOcclusion(settings.Occlusion, median, alpha, w, h);
+			var occlusion = ownOcclusion;
+			if (occlusion == null)
+			{
+				occlusion = CreateOcclusion(settings.Occlusion, median, alpha, w, h);
+				if (height != null) occlusion = DepthOcclusion(
+					settings.Occlusion, height, occlusion, alpha, w, h);
+			}
 			Normalize(specular, alpha);
 			Normalize(translucency, alpha);
 			for (int i = 0; i < size; i++)
@@ -67,7 +75,8 @@ namespace OcbBillboardPlants
 				float s = Mathf.Pow(specular[i], settings.Specular.Contrast) * occlusion[i];
 				float t = Mathf.Pow(translucency[i], settings.Translucency.Contrast) * occlusion[i];
 				result[i] = new Color32(
-					ToByte(Mathf.Lerp(settings.Specular.Min, settings.Specular.Max, s)), ToByte(occlusion[i]),
+					ToByte(ownSpecular != null ? ownSpecular[i] : Mathf.Lerp(
+						settings.Specular.Min, settings.Specular.Max, s)), ToByte(occlusion[i]),
 					ToByte(Mathf.Lerp(settings.Translucency.Min, settings.Translucency.Max, t)), 255);
 			}
 			return result;
@@ -91,6 +100,58 @@ namespace OcbBillboardPlants
 			}
 			return result;
 		}
+
+		// Same as above, but with the known depth of the parts. Keeps the
+		// average of the other occlusion, so the plant stays as bright.
+		private static float[] DepthOcclusion(float strength,
+			float[] height, float[] flat, float[] alpha, int w, int h)
+		{
+			int size = w * h;
+			var mask = Array.ConvertAll(alpha, a => a >= 0.5f ? 1f : 0f);
+			var inside = new float[size];
+			for (int i = 0; i < size; i++) inside[i] = height[i] * mask[i];
+			// Average around each pixel, without the empty parts
+			var around = Blur(inside, w, h, w / 32f);
+			var covered = Blur(mask, w, h, w / 32f);
+			var density = Blur(alpha, w, h, w / 40f);
+			var range = (float[])height.Clone();
+			Normalize(range, alpha);
+			GetExtent(alpha, w, out int bottom, out int top);
+			var result = new float[size];
+			double total = 0, wanted = 0;
+			for (int i = 0; i < size; i++)
+			{
+				// Parts behind their surrounding and far back get less light
+				float cavity = Mathf.Clamp01((around[i] / Mathf.Max(covered[i], 1e-4f) - height[i]) * 4f);
+				float ground = Mathf.Clamp01(1f - (i / w - bottom) / (0.5f * Mathf.Max(1, top - bottom)));
+				result[i] = (1f - strength * cavity) * (1f - 0.6f * strength * (1f - range[i]))
+					* (1f - strength * ground * Mathf.Clamp01(density[i] * 1.5f));
+				total += result[i] * mask[i];
+				wanted += flat[i] * mask[i];
+			}
+			float scale = total > 0 ? (float)(wanted / total) : 1f;
+			for (int i = 0; i < size; i++)
+				result[i] = mask[i] > 0f ? Mathf.Clamp01(result[i] * scale) : flat[i];
+			return result;
+		}
+
+		// A plain normal map (OpenGL, Y up) into the format of the game
+		public static Color32[] ConvertNormal(Color32[] normals, float[] alpha)
+		{
+			var result = new Color32[normals.Length];
+			for (int i = 0; i < normals.Length; i++)
+			{
+				var normal = alpha[i] > 0f ? new Vector3(normals[i].r / 127.5f - 1f,
+					normals[i].g / 127.5f - 1f, normals[i].b / 127.5f - 1f).normalized : Vector3.forward;
+				result[i] = Encode(normal);
+			}
+			return result;
+		}
+
+		// The grass textures of the game have a gamma encoded green channel
+		private static Color32 Encode(Vector3 normal) => new Color32(ToByte(normal.x * 0.5f + 0.5f),
+			ToByte(Mathf.Pow(Mathf.Clamp01(normal.y * 0.5f + 0.5f), 1f / 2.2f)),
+			ToByte(normal.z * 0.5f + 0.5f), 255);
 
 		public static Color32[] CreateNormal(PlantSettings s, Color32[] median, float[] alpha, int w, int h)
 		{
@@ -119,10 +180,7 @@ namespace OcbBillboardPlants
 					float sy = Mathf.Clamp((round[below + x] - round[above + x]) * 0.5f, -1f, 1f);
 					var normal = new Vector3(dx * s.NormalStrength + sx * s.Shape * 0.7f,
 						dy * s.NormalStrength + sy * s.Shape * 0.7f, 1f).normalized;
-					// The grass textures of the game have a gamma encoded green channel
-					result[row + x] = new Color32(ToByte(normal.x * 0.5f + 0.5f),
-						ToByte(Mathf.Pow(normal.y * 0.5f + 0.5f, 1f / 2.2f)),
-						ToByte(normal.z * 0.5f + 0.5f), 255);
+					result[row + x] = Encode(normal);
 				}
 			});
 			return result;
