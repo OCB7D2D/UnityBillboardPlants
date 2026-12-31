@@ -1,6 +1,6 @@
 {
     "name": "ch.ocbnet.billboardplants",
-    "version": "1.0.0",
+    "version": "9999.0.0",
     "displayName": "OCB Unity Billboard Plants",
     "description": "Create the textures of 7D2D grass and plants from a single image.",
     "unity": "2022.3",
